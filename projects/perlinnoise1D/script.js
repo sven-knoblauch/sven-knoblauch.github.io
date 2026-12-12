@@ -3,7 +3,7 @@ let box = document.getElementById("canvas_container1");
 let width = box.offsetWidth-2;
 let height = box.offsetHeight-2;
 
-let slider_amplitute = document.getElementById("amplitute_slider");
+let slider_amplitude = document.getElementById("amplitude_slider");
 let slider_strength = document.getElementById("strength_slider");
 
 let len = 50;
@@ -38,7 +38,7 @@ function plot_perlin_noise(){
     drawGrid(20,20);
     stroke('rgba(0,0,0,1)');
     len = slider_strength.value;
-    ampl = slider_amplitute.value;
+    ampl = slider_amplitude.value;
 
 
     let arr = generate_random_array(len);

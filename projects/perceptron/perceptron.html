@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <title>Perceptron – Sven Knoblauch</title>
+    <meta name="description" content="Interactive demo of the perceptron learning algorithm.">
     <link rel="stylesheet" href="../../style/header_footer.css">     
     <link rel="stylesheet" href="style.css">
 
@@ -42,7 +45,7 @@
                 If the result is \(y \geq 0\) then the predicted class is \(1\), otherwise the class is \(-1\).
                 For the Algorithm, for each step, it will be interated over all points, and when the predicted class missmatches
                 the class label, a \( weights \) is computed, which changes the weight vector and with that also the 
-                seperation line to have a better decision. To make the calculations more easier, the bias \(\theta \)
+                separation line to have a better decision. To make the calculations more easier, the bias \(\theta \)
                 will be concatenated with the weight vector and for each point, one dimension will be added with a constant of 1.
                 <ul>
                     <li>for each point in the data do</li>
@@ -69,8 +72,8 @@
             <div id="block2">
                 <h2>Convergence</h2>
                 If the problem is linear saparable, the algorithm stops after a finite number of steps
-                and finds a decision line, which seperates all given points correcly. If the problem is not
-                linear separable, kernel function can be used to project the data in higher dimensional spaces,
+                and finds a decision line, which separates all given points correcly. If the problem is not
+                linearly separable, kernel function can be used to project the data in higher dimensional spaces,
                 where the data can then be linear separated. A drawback of the perceptron algorithm is, 
                 that the decision line has not a maximum margin, which can lead to bad results in some cases, 
                 where unseen data gets wrongly classified. To counter this, a support vector machine can be used,

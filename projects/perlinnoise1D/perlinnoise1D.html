@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <title>Perlin Noise 1D – Sven Knoblauch</title>
+    <meta name="description" content="Interactive demo of one-dimensional perlin noise.">
     <link rel="stylesheet" href="../../style/header_footer.css">     
     <link rel="stylesheet" href="style.css">
 
@@ -36,10 +39,10 @@
         <div>
             <div class="block">
                 <h2>Perlin Noise 1D</h2>
-                Perlin Noise is noise where there are <strong>no jumps</strong> on adjecent values. This is visible in the more smooth look of the noise and the absence of hard edges.
+                Perlin Noise is noise where there are <strong>no jumps</strong> on adjacent values. This is visible in the more smooth look of the noise and the absence of hard edges.
                 To calculate this noise, a simple array with random numbers are calculated and the the values between the array are
-                <strong>interpolated</strong>, for example with a polynomial of degree 5. For better controll, the distance between the random points can be controlled and the
-                amplitute of the points can be changed. This will produce a controllable perlin noise.
+                <strong>interpolated</strong>, for example with a polynomial of degree 5. For better control, the distance between the random points can be controlled and the
+                amplitude of the points can be changed. This will produce a controllable perlin noise.
             </div>
 
             <div id="canvas_container1"></div>
@@ -48,7 +51,7 @@
                     <div>
                         Amplitute: 
                     </div>
-                    <input type="range" min="1" max="8" value="2.9" step="0.1" class="slider" id="amplitute_slider" onchange="plot_perlin_noise()" oninput="plot_perlin_noise()">
+                    <input type="range" min="1" max="8" value="2.9" step="0.1" class="slider" id="amplitude_slider" onchange="plot_perlin_noise()" oninput="plot_perlin_noise()">
                 </div>
                 <div class="slidecontainer">
                     <div>
