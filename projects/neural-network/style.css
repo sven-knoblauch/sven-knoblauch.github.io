@@ -1,0 +1,162 @@
+#background{
+    position: absolute;
+    background-color: var(--background-color);
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+}
+
+main{
+    width: 100%;
+    display: grid;
+    justify-items: center;
+}
+
+main > div{
+    background-color: var(--color1);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#block1{
+    padding: 0 2rem 2rem 2rem;
+}
+
+#block2{
+    padding: 0 2rem 6rem 2rem;
+}
+
+ul {
+    padding-left: 1rem;
+}
+
+#playground{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+#canvas_container{
+    width: 22rem;
+    height: 22rem;
+    border: 1px solid rgb(75, 75, 75);
+    border-radius: 0.3rem 0.3rem 0rem 0rem;
+}
+
+#boundary{
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 0.3rem 0.3rem 0rem 0rem;
+    cursor: crosshair;
+}
+
+.canvas_controls{
+    background-color: white;
+    border: 1px solid rgb(71, 71, 71);
+    border-top: none;
+    width: 22rem;
+    box-sizing: border-box;
+    padding: 0.8rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    border-radius: 0rem 0rem 0.3rem 0.3rem;
+}
+
+#stats{
+    font-size: 0.85rem;
+}
+
+.controls_row{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.controls_row button{
+    width: 5.5rem;
+}
+
+.controls_grid{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    width: 100%;
+    font-size: 0.85rem;
+}
+
+.controls_grid select,
+.controls_grid input{
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#hint{
+    font-size: 0.75rem;
+    color: #666;
+}
+
+#network_container{
+    width: 22rem;
+    margin-top: 1rem;
+    border: 1px solid rgb(75, 75, 75);
+    border-radius: 0.3rem;
+    background-color: white;
+}
+
+#network{
+    width: 100%;
+    height: 13rem;
+    display: block;
+}
+
+#loss_chart{
+    width: 100%;
+    height: 5rem;
+    display: block;
+    border-top: 1px solid #ddd;
+}
+
+.pos{
+    color: var(--color3);
+    font-weight: bold;
+}
+
+.neg{
+    color: var(--color2);
+    font-weight: bold;
+}
+
+ul li{
+    margin-bottom: 0.4rem;
+}
+
+@media screen and (min-width:768px){    
+    main > div{
+        width: 80%;
+        max-width: 55rem;
+    }
+}
+
+@media screen and (min-width:1100px){
+    #playground{
+        display: grid;
+        grid-template-columns: 22rem 22rem;
+        grid-template-rows: auto auto;
+        column-gap: 1.5rem;
+        align-items: start;
+    }
+
+    #canvas_container{ grid-column: 1; grid-row: 1; }
+    .canvas_controls{ grid-column: 1; grid-row: 2; }
+    #network_container{ grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+    #network{ height: 22rem; }
+    #loss_chart{ height: 9rem; }
+}

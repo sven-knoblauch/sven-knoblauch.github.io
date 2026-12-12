@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Neural Network Playground – Sven Knoblauch</title>
+    <meta name="description" content="Train a small neural network live in the browser and watch its decision boundary, weights and loss evolve.">
+    <link rel="stylesheet" href="../../style/header_footer.css">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+</head>
+
+
+<body>
+
+    <header class="noselect">
+        <nav>
+            <div>
+                <div id="nav-colored-box"></div>
+                <div id="nav-header-highlight">Neural Network</div>
+            </div>
+            <div id="header-links">
+                <div onclick="location.href='../../index.html'">ABOUT ME</div>
+                <div onclick="location.href='../../cv.html'">CV</div>
+                <div onclick="location.href='../../projects.html'">PROJECTS</div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+        <div>
+            <div id="block1">
+                <h2>Neural Network Playground</h2>
+                A perceptron can only learn a straight decision line. By stacking several layers of neurons with a
+                non-linear activation function in between, a <strong>multilayer perceptron</strong> can learn
+                arbitrarily curved decision boundaries. Every neuron computes
+                \[ a = \sigma\Big(\sum_i w_i x_i + b\Big) \]
+                where \(\sigma\) is the activation function. The network below is written from scratch in
+                JavaScript: it predicts the probability that a point belongs to the <span class="pos">red</span>
+                class and is trained with <strong>backpropagation</strong> and the <strong>Adam</strong> optimizer
+                on the binary cross-entropy loss
+                \[ \mathcal{L} = -\big(y \log \hat{y} + (1 - y) \log(1 - \hat{y})\big). \]
+                Press <em>Train</em> and watch how the network bends its decision boundary around the data.
+            </div>
+
+            <div id="playground">
+                <div id="canvas_container">
+                    <canvas id="boundary"></canvas>
+                </div>
+                <div class="canvas_controls">
+                    <div id="stats">
+                        Epoch <span id="epoch">0</span> &middot;
+                        Loss <span id="loss_value">–</span> &middot;
+                        Accuracy <span id="accuracy">–</span>
+                    </div>
+                    <div class="controls_row">
+                        <button id="run_button" onclick="toggleRun()">Train</button>
+                        <button onclick="stepOnce()">Step</button>
+                        <button onclick="newNetwork()">Reset</button>
+                    </div>
+                    <div class="controls_grid">
+                        <label for="dataset_select">Data</label>
+                        <select id="dataset_select">
+                            <option value="circle">Circle</option>
+                            <option value="xor">XOR</option>
+                            <option value="spiral" selected>Spiral</option>
+                            <option value="moons">Moons</option>
+                            <option value="gaussian">Gaussian</option>
+                        </select>
+
+                        <label for="layers_select">Hidden layers</label>
+                        <select id="layers_select">
+                            <option value="0">none (perceptron)</option>
+                            <option value="4">4</option>
+                            <option value="8">8</option>
+                            <option value="8-8">8 - 8</option>
+                            <option value="12-12" selected>12 - 12</option>
+                            <option value="16-16-8">16 - 16 - 8</option>
+                        </select>
+
+                        <label for="activation_select">Activation</label>
+                        <select id="activation_select">
+                            <option value="tanh" selected>tanh</option>
+                            <option value="relu">ReLU</option>
+                            <option value="sigmoid">sigmoid</option>
+                        </select>
+
+                        <label for="lr_select">Learning rate</label>
+                        <select id="lr_select">
+                            <option value="0.003">0.003</option>
+                            <option value="0.01" selected>0.01</option>
+                            <option value="0.03">0.03</option>
+                            <option value="0.1">0.1</option>
+                        </select>
+
+                        <label for="noise_slider">Noise</label>
+                        <input type="range" id="noise_slider" min="0" max="0.2" step="0.01" value="0.03">
+
+                        <label for="speed_slider">Speed</label>
+                        <input type="range" id="speed_slider" min="1" max="20" step="1" value="1">
+                    </div>
+                    <div id="hint">Click to add a red point, Shift + click for a teal one.</div>
+                </div>
+
+                <div id="network_container">
+                    <canvas id="network"></canvas>
+                    <canvas id="loss_chart"></canvas>
+                </div>
+            </div>
+
+            <div id="block2">
+                <h2>What to try</h2>
+                <ul>
+                    <li>Choose <em>none (perceptron)</em> on the circle or XOR data: without hidden layers the
+                        network can only draw a straight line and gets stuck at about 50&nbsp;% accuracy.</li>
+                    <li>Add one hidden layer and the problem becomes solvable. The spiral needs more capacity,
+                        two hidden layers work well.</li>
+                    <li>Compare the activation functions: ReLU produces boundaries made of straight pieces,
+                        tanh produces smooth curves and sigmoid often trains noticeably slower.</li>
+                    <li>A too large learning rate makes the loss curve jump around, a too small one makes
+                        training slow.</li>
+                    <li>Increase the noise and add a few points of the "wrong" color: a large network starts to
+                        <strong>overfit</strong> and draws small islands around single points.</li>
+                </ul>
+
+                <h2>Backpropagation</h2>
+                To train the network, the gradient of the loss with respect to every weight is needed.
+                Backpropagation computes it efficiently with the chain rule: the error of the output layer is
+                propagated backwards layer by layer,
+                \[ \delta^{(l)} = \big(W^{(l+1)}\big)^{\top} \delta^{(l+1)} \odot \sigma'\big(z^{(l)}\big), \qquad
+                   \frac{\partial \mathcal{L}}{\partial W^{(l)}} = \delta^{(l)} \big(a^{(l-1)}\big)^{\top}. \]
+                Adam then uses running averages of the gradients and their squares to adapt the step size for
+                every single weight, which makes training much more robust than plain gradient descent.
+                In the network diagram, <span class="pos">red</span> lines are positive and
+                <span class="neg">teal</span> lines negative weights, thicker lines have a larger magnitude.
+            </div>
+        </div>
+        <div id="background"></div>
+    </main>
+
+
+    <footer>
+        <div id="footer-container-left">
+            <div>© 2026 Sven Knoblauch</div>
+        </div>
+
+        <div id="footer-container">
+            <div>
+                <div id="footer-bold">E-Mail</div>
+                <div>sven-knoblauch@hotmail.com</div>
+            </div>
+            <div>
+                <div id="footer-bold">Socials</div>
+                <div id="footer-socials-images">
+                    <img onclick="location.href='https://www.kaggle.com/svenknoblauch'" id="footer-icons" class="noselect" src="../../images/kaggle-icon.png" alt="kaggle logo">
+                    <img onclick="location.href='https://www.linkedin.com/in/sven-knoblauch-569450225/'" id="footer-icons" class="noselect" src="../../images/linkedin-icon.svg" alt="LinkedIn logo">
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>

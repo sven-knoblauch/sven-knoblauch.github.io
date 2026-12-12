@@ -42,6 +42,13 @@ const projects = [
         "url": "projects/kmeans/kmeans.html"
     },
     {
+        "name": "Neural Network Playground",
+        "description": "A small neural network, written from scratch, trained live in the browser. Watch how backpropagation bends the decision boundary around the data.",
+        "tags": ["machine learning", "neural network", "optimization"],
+        "image": "projects/neural-network/icon.png",
+        "url": "projects/neural-network/neural-network.html"
+    },
+    {
         "name": "Midpoint Algorithm",
         "description": "The Midpoint Algorithm is a simple algorithm to rasterize predetermined shapes. Because of a low number of multiplications it is also a fast algorithm and can be used for various shapes",
         "tags": ["render pipeline", "rasterization"],
