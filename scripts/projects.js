@@ -35,6 +35,13 @@ const projects = [
         "url": "projects/perceptron/perceptron.html"
     },
     {
+        "name": "K-Means Clustering",
+        "description": "K-Means is an unsupervised learning algorithm which groups points into k clusters. Watch Lloyd's algorithm step by step, change k and add your own points.",
+        "tags": ["machine learning", "clustering", "optimization"],
+        "image": "projects/kmeans/icon.png",
+        "url": "projects/kmeans/kmeans.html"
+    },
+    {
         "name": "Midpoint Algorithm",
         "description": "The Midpoint Algorithm is a simple algorithm to rasterize predetermined shapes. Because of a low number of multiplications it is also a fast algorithm and can be used for various shapes",
         "tags": ["render pipeline", "rasterization"],
@@ -174,57 +181,3 @@ load_projects();
 load_chips();
 
 
-const n = 20;
-const colors = ["#1a7788","#e04257"];
-const elem_id = "background";
-const scaling_factor = 4;
-const t = 4;
-
-const box = document.getElementById(elem_id);
-let width = box.offsetWidth;
-let height = box.offsetHeight;
-
-function setup() {
-	createParticles();
-  	window.addEventListener('resize', updateParticle);
-}
-
-function updateParticle(){
-    console.log("updated particles");
-
-
-
-    width = box.offsetWidth;
-    height = box.offsetHeight;
-    clear();
-    
-    if(width < 1){
-        return
-    }
-
-    for (let i = 0; i < n; i++) {
-        let x = t * random(0, width/t);
-        let y = t * random(0, height/t);
-        let c = color(random(colors));
-        let size = random(5, 5 + 2 * scaling_factor);
-        
-        fill(c);
-        ellipse(x,y,size);
-    }
-}
-
-function createParticles() {
-    console.log("create particles");
-    createCanvas(width, height).parent(elem_id);
-    noStroke();
-    for (let i = 0; i < n; i++) {
-        
-        let x = t * random(0, width/t);
-        let y = t * random(0, height/t);
-        let c = color(random(colors));
-        let size = random(5, 5 + 2 * scaling_factor);
-        
-    fill(c);
-        ellipse(x,y,size);
-    }
-}

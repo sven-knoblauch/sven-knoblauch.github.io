@@ -193,6 +193,47 @@ h2{
 }
 
 /*
+effects
+*/
+.reveal{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.revealed{
+    opacity: 1;
+    transform: none;
+}
+
+.typewriter{
+    min-height: 1.4em;
+}
+
+.typewriter::after{
+    content: "";
+    display: inline-block;
+    width: 0.08em;
+    height: 0.8em;
+    margin-left: 0.08em;
+    background-color: var(--color3);
+    animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink{
+    50% { opacity: 0; }
+}
+
+.project-card{
+    transition: opacity 0.6s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card.revealed:hover{
+    transform: translateY(-6px);
+    box-shadow: 0px 14px 28px 0px rgba(0, 0, 0, 0.25);
+}
+
+/*
 media queries
 */
 

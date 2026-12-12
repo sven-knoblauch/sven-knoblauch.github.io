@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>K-Means Clustering – Sven Knoblauch</title>
+    <meta name="description" content="Interactive, step-by-step visualization of the k-means clustering algorithm.">
+    <link rel="stylesheet" href="../../style/header_footer.css">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+</head>
+
+
+<body>
+
+    <header class="noselect">
+        <nav>
+            <div>
+                <div id="nav-colored-box"></div>
+                <div id="nav-header-highlight">K-Means</div>
+            </div>
+            <div id="header-links">
+                <div onclick="location.href='../../index.html'">ABOUT ME</div>
+                <div onclick="location.href='../../cv.html'">CV</div>
+                <div onclick="location.href='../../projects.html'">PROJECTS</div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+        <div>
+            <div id="block1">
+                <h2>K-Means Clustering</h2>
+                K-Means is one of the most popular unsupervised learning algorithms. Given a set of points
+                \(x_1, \dots, x_n\) and a number of clusters \(k\), it searches for \(k\) centroids
+                \(\mu_1, \dots, \mu_k\) which minimize the sum of squared distances of every point to its
+                closest centroid:
+                \[ J = \sum_{i=1}^{n} \min_{j} \lVert x_i - \mu_j \rVert^2 \]
+                Finding the optimal solution is NP-hard, but Lloyd's algorithm finds a good local optimum
+                by alternating two simple steps:
+                <ul>
+                    <li>initialize \(k\) centroids (here with k-means++)</li>
+                    <li>repeat until no point changes its cluster</li>
+                    <ul>
+                        <li><strong>assignment:</strong> assign every point to its closest centroid</li>
+                        <li><strong>update:</strong> move every centroid to the mean of its assigned points</li>
+                    </ul>
+                </ul>
+            </div>
+
+            <div id="canvas_container"></div>
+            <div class="canvas_controls">
+                <div id="stats">Iteration <span id="iteration">0</span> &middot; \(J\) = <span id="inertia">–</span></div>
+                <div class="controls_row">
+                    <button onclick="stepKMeans()">Step</button>
+                    <button id="run_button" onclick="toggleRun()">Run</button>
+                </div>
+                <div class="controls_row">
+                    <button onclick="resetCentroids()">New centroids</button>
+                    <button onclick="newData()">New data</button>
+                </div>
+                <label for="k_slider">k = <span id="k_value">4</span></label>
+                <input type="range" min="2" max="8" value="4" step="1" id="k_slider" oninput="changeK()">
+                <div id="hint">Click into the canvas to add points.</div>
+            </div>
+
+            <div id="block2">
+                <h2>Initialization</h2>
+                The result of k-means depends heavily on the initial centroids. With a purely random
+                initialization, two centroids can start in the same cluster and the algorithm gets stuck in
+                a poor local optimum. <strong>k-means++</strong> avoids this: the first centroid is a random
+                point, and every further centroid is sampled with probability proportional to
+                \(D(x)^2\), the squared distance of a point to its nearest already chosen centroid.
+                Try pressing <em>New centroids</em> a few times to see how the result can still vary.
+
+                <h2>Choosing k</h2>
+                The objective \(J\) always decreases when \(k\) grows, so it cannot be minimized over \(k\)
+                directly. A common heuristic is the <strong>elbow method</strong>: plot \(J\) for different
+                values of \(k\) and pick the value after which the improvement flattens out.
+                Use the slider to watch how \(J\) changes for the same data.
+            </div>
+        </div>
+        <div id="background"></div>
+    </main>
+
+
+    <footer>
+        <div id="footer-container-left">
+            <div>@ 2022 Sven Knoblauch</div>
+        </div>
+
+        <div id="footer-container">
+            <div>
+                <div id="footer-bold">E-Mail</div>
+                <div>sven-knoblauch@hotmail.com</div>
+            </div>
+            <div>
+                <div id="footer-bold">Socials</div>
+                <div id="footer-socials-images">
+                    <img onclick="location.href='https://www.kaggle.com/svenknoblauch'" id="footer-icons" class="noselect" src="../../images/kaggle-icon.png" alt="kaggle logo">
+                </div>
+            </div>
+        </div>
+
+    </footer>
+    <script src="../../scripts/p5.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
